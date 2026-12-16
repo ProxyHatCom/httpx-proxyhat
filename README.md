@@ -13,7 +13,7 @@ Route [httpx](https://github.com/encode/httpx) requests through [ProxyHat](https
 
 ## Why
 
-Scraping or hitting APIs straight from a datacenter IP gets you flagged, rate-limited and blocked. `httpx` has first-class proxy support (`proxy=` on `Client` / `AsyncClient`), and this package wires ProxyHat's residential IPs (50M+ across 148+ countries) into it — one pinned residential IP per client by default, so cookies and TLS sessions stay coherent while you work. `ProxyHatClient` / `ProxyHatAsyncClient` are drop-in subclasses of `httpx.Client` / `httpx.AsyncClient`: same API, every request routed. No fork, no boilerplate.
+Scraping or hitting APIs straight from a datacenter IP gets you flagged, rate-limited and blocked. `httpx` has first-class proxy support (`proxy=` on `Client` / `AsyncClient`), and this package wires ProxyHat's residential IPs (50M+ across 195+ countries) into it — one pinned residential IP per client by default, so cookies and TLS sessions stay coherent while you work. `ProxyHatClient` / `ProxyHatAsyncClient` are drop-in subclasses of `httpx.Client` / `httpx.AsyncClient`: same API, every request routed. No fork, no boilerplate.
 
 ## Install
 
@@ -82,7 +82,7 @@ ProxyHatClient(
     protocol="http",        # or "socks5" (needs the [socks] extra)
     country="us",           # ISO code or "any" (default)
     region="california",
-    city="new_york",
+    city="los_angeles",
     filter="high",          # AI IP-quality tier
     sticky="30m",           # client lifetime (default); sticky=False rotates
     timeout=30.0,           # any extra kwarg is forwarded to httpx.Client
@@ -110,6 +110,14 @@ Set a custom lifetime with `sticky="2h"`.
 ## How it works
 
 `proxyhat_proxy_url(...)` resolves your gateway credentials (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or pass `username`/`password`), then builds the proxy URL: the host is the ProxyHat gateway (`gate.proxyhat.com:8080`, or `:1080` for SOCKS5) and the username carries ProxyHat's targeting grammar (`<user>-country-us-sid-<id>-ttl-30m`). `ProxyHatClient` / `ProxyHatAsyncClient` build that URL and pass it to httpx's `proxy=` parameter, so every request the client makes is tunnelled through a residential IP. A sticky username (with a session id) pins one IP for the client's lifetime; a rotating one (no session id) makes the gateway hand out a fresh IP per new connection.
+
+## Parallel use
+
+A sticky `sid` pins one exit IP, and one `sid` saturates at roughly 4-5 parallel tunnels — past that the gateway starts refusing connections. Every `ProxyHatClient` / `ProxyHatAsyncClient` (and every `proxyhat_proxy_url()` call) mints its own `sid`, so give each worker or task group its own client instead of sharing one across dozens of concurrent requests. For search-engine or bulk scraping, skip stickiness entirely: `ProxyHatClient(sticky=False)` rotates to a fresh IP per connection.
+
+## Docs
+
+Full gateway reference (username grammar, ports, sticky vs rotating, city needs region): <https://docs.proxyhat.com/connecting>. Agent-oriented notes: [AGENTS.md](AGENTS.md).
 
 ## License
 
