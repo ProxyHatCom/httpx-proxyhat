@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "httpx-proxyhat"
-version = "0.1.1"
+version = "0.1.2"
 description = "ProxyHat residential proxies for httpx — drop-in sync/async clients with sticky sessions, geo-targeting and rotation."
 readme = "README.md"
 license = "MIT"
@@ -33,7 +33,7 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Internet :: Proxy Servers",
 ]
-dependencies = ["proxyhat>=0.2.0", "httpx>=0.26"]
+dependencies = ["proxyhat>=0.2.0,<1.0", "httpx>=0.26,<1.0"]
 
 [project.urls]
 Homepage = "https://proxyhat.com"
@@ -41,7 +41,7 @@ Documentation = "https://docs.proxyhat.com"
 Repository = "https://github.com/ProxyHatCom/httpx-proxyhat"
 
 [project.optional-dependencies]
-socks = ["httpx[socks]>=0.26"]
+socks = ["httpx[socks]>=0.26,<1.0"]
 dev = ["pytest>=7.0", "pytest-asyncio>=0.23", "ruff>=0.4"]
 
 [tool.hatch.build.targets.wheel]

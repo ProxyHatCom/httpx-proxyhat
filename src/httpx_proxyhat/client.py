@@ -23,7 +23,7 @@ from typing import Any
 import httpx
 from proxyhat import build_connection_url
 
-from httpx_proxyhat._resolve import resolve_credentials
+from httpx_proxyhat._resolve import require_region_for_city, resolve_credentials
 
 # Sticky by default: pin one residential IP for the client's lifetime. Renewed as
 # the client works; override with any TTL string ("2h") or turn off with False.
@@ -67,6 +67,7 @@ def proxyhat_proxy_url(
         password=password,
         sub_user=sub_user,
     )
+    require_region_for_city(region, city)
     return build_connection_url(
         username=user,
         password=pw,
