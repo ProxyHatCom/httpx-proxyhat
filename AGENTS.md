@@ -3,7 +3,7 @@
 httpx.Client/AsyncClient subclasses (`ProxyHatClient`, `ProxyHatAsyncClient`) routing every request through ProxyHat.
 
 - Package: `httpx-proxyhat` (import `httpx_proxyhat`), Python, source in `src/httpx_proxyhat/`.
-- Gateway: `gate.proxyhat.com` - HTTP proxy on port 8080, SOCKS5 on 1080 (use `socks5h`, DNS resolved at the gateway).
+- Gateway: `gate.proxyhat.com` - HTTP proxy on port 8080, SOCKS5 on 1080 (use socks5h:// where the client supports it (Chromium/Playwright/Puppeteer don't — use http://)).
 - Session default: sticky 30m per client.
 
 ## Config
