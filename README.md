@@ -13,7 +13,7 @@ Route [httpx](https://github.com/encode/httpx) requests through [ProxyHat](https
 
 ## Why
 
-Scraping or hitting APIs straight from a datacenter IP gets you flagged, rate-limited and blocked. `httpx` has first-class proxy support (`proxy=` on `Client` / `AsyncClient`), and this package wires ProxyHat's residential IPs (50M+ across 195+ countries) into it — one pinned residential IP per client by default, so cookies and TLS sessions stay coherent while you work. `ProxyHatClient` / `ProxyHatAsyncClient` are drop-in subclasses of `httpx.Client` / `httpx.AsyncClient`: same API, every request routed. No fork, no boilerplate.
+Scraping or hitting APIs straight from a datacenter IP gets you flagged, rate-limited and blocked. `httpx` has first-class proxy support (`proxy=` on `Client` / `AsyncClient`), and this package wires ProxyHat's residential IPs (50M+ across 150+ countries) into it — one pinned residential IP per client by default, so cookies and TLS sessions stay coherent while you work. `ProxyHatClient` / `ProxyHatAsyncClient` are drop-in subclasses of `httpx.Client` / `httpx.AsyncClient`: same API, every request routed. No fork, no boilerplate.
 
 ## Install
 
